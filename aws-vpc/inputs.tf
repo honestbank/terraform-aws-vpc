@@ -37,3 +37,14 @@ variable "enable_dns_hostnames" {
   description = "Wether to enable DNS hostnames in the VPC"
   default     = false
 }
+
+variable "default_network_acl_deny_cidrs" {
+  description = "IPv4 CIDRs to deny in both directions on the default network ACL, ahead of the allow-all rules. At most 99 entries."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = length(var.default_network_acl_deny_cidrs) < 100
+    error_message = "The default network ACL takes at most 99 deny entries (rule numbers 1 to 99)."
+  }
+}
