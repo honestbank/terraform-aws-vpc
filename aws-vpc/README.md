@@ -37,6 +37,7 @@ No resources.
 |------|-------------|------|---------|:--------:|
 | <a name="input_azs"></a> [azs](#input\_azs) | az's (Availability Zones): Where, geographically to allocate the subnets, referenced using AWS's AZ codes - ie. ap-southeast-1a = Singapore AZ 'A' | `list(string)` | n/a | yes |
 | <a name="input_cidr"></a> [cidr](#input\_cidr) | The CIDR allocation for the VPC. Largest is /16, smallest is /28. We use /16 to supply 8 x /19 subnets (6 active, 2 reserved for future expansion) | `string` | n/a | yes |
+| <a name="input_default_network_acl_deny_cidrs"></a> [default\_network\_acl\_deny\_cidrs](#input\_default\_network\_acl\_deny\_cidrs) | IPv4 CIDRs to deny in both directions on the default network ACL, ahead of the allow-all rules. At most 99 entries. | `list(string)` | `[]` | no |
 | <a name="input_enable_flow_log"></a> [enable\_flow\_log](#input\_enable\_flow\_log) | Enable VPC flow logs | `bool` | n/a | yes |
 | <a name="input_flow_log_cloudwatch_log_group_retention_in_days"></a> [flow\_log\_cloudwatch\_log\_group\_retention\_in\_days](#input\_flow\_log\_cloudwatch\_log\_group\_retention\_in\_days) | The VPC flow log retention period in days | `number` | n/a | yes |
 | <a name="input_name"></a> [name](#input\_name) | Name allocated to the VPC. Used as the VPC name and as a prefix to other items, for example subnets | `string` | n/a | yes |
